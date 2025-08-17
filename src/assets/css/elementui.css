@@ -1,0 +1,136 @@
+/* 样式文件global.scss*/
+/* switch按钮样式 */
+.switch .el-switch__label {
+    position: absolute;
+    display: none;
+    color: #fff !important;
+}
+
+/*打开时文字位置设置*/
+.switch .el-switch__label--right {
+    z-index: 1;
+}
+
+/* 调整打开时文字的显示位子 */
+.switch .el-switch__label--right span {
+    margin-left: -10px;
+}
+
+/*关闭时文字位置设置*/
+.switch .el-switch__label--left {
+    z-index: 1;
+}
+
+/* 调整关闭时文字的显示位子 */
+.switch .el-switch__label--left span {
+    margin-left: 20px;
+}
+
+/*显示文字*/
+.switch .el-switch__label.is-active {
+    display: block;
+}
+
+/* 调整按钮的宽度 */
+.switch.el-switch .el-switch__core,
+.el-switch .el-switch__label {
+    width: 60px !important;
+    margin: 0;
+}
+
+
+.userButton {
+    font-size: 20px !important;
+    color: gray !important;
+}
+
+.elIcon {
+    font-size: 20px !important;
+    color: gray !important;
+}
+
+.el-icon-s-fold,
+.el-icon-s-unfold {
+    font-size: 20px !important;
+    color: gray !important;
+}
+
+.tabBox .el-tabs--card>.el-tabs__header {
+    border-bottom: none !important;
+    margin: 0;
+}
+
+/* 设置页签最外面一层的边框 */
+.tabBox .el-tabs--card>.el-tabs__header .el-tabs__nav {
+    border: none;
+    border-radius: 5px;
+    margin-top: 2px;
+
+}
+
+/* 设置页签间的距离，已经边框 */
+.tabBox .el-tabs .el-tabs__item {
+    margin-left: 5px;
+    border: 1px solid #E4E7ED !important;
+    border-radius: 5px;
+}
+
+/* 设置页签选中时的背景色 */
+.tabBox .el-tabs .el-tabs__item.is-active {
+    background-color: rgb(56, 174, 113);
+    color: white;
+}
+
+/* 设置导航栏鼠标悬停时的背景色 */
+.el-submenu__title:hover {
+    background-color: #1f2d3d !important;
+}
+
+.el-menu-item-group__title {
+    padding: 0 !important;
+}
+
+/* 修改上传照片样式 */
+.uploadUser .el-upload-list--picture .el-upload-list__item-name {
+    margin-right: 0px;
+}
+
+
+.el-dialog__wrapper {
+    z-index: 1000 !important;
+}
+
+.v-modal {
+    z-index: 900 !important;
+}
+/* 理赔列表弹窗样式设置 */
+.listDialog .el-dialog {
+    margin: 0 auto 0 !important;
+}
+
+.listDialog .el-dialog .el-dialog__header {
+    background-color: #1f2d3d !important;
+}
+
+.listDialog .el-dialog .el-dialog__header .el-dialog__title{
+    color:white;
+}
+
+.isDialog .el-dialog {
+    margin: 0 auto 0 !important;
+}
+
+.isDialog .el-dialog .el-dialog__header {
+    background-color: #1f2d3d !important;
+}
+
+.isDialog .el-dialog .el-dialog__header .el-dialog__title{
+    color:white;
+}
+
+.totalbox .el-form .el-form-item{
+    margin-bottom:0px;
+}
+.cliamtotal .el-form .el-form-item{
+    margin-bottom:0px;
+}

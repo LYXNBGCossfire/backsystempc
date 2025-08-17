@@ -1,18 +1,37 @@
 <template>
-  <div class="home">
-    <img alt="Vue logo" src="../assets/logo.png">
-    <HelloWorld msg="Welcome to Your Vue.js App"/>
+  <div class="homeClass">
+    <div>
+      <h2>欢迎使用理赔管理系统 !</h2>
+      <!-- <img src="../../public/351.jpg" alt="" /> -->
+    </div>
   </div>
 </template>
 
 <script>
-// @ is an alias to /src
-import HelloWorld from '@/components/HelloWorld.vue'
-
 export default {
-  name: 'Home',
-  components: {
-    HelloWorld
-  }
+  mounted() {},
+  methods: {},
 }
 </script>
+
+<style lang="scss" scoped>
+.homeClass {
+  background-image: url("../../public/351.jpg");
+  background-repeat: no-repeat;
+  height: 90%;
+  // width: 100%;
+  background-size: cover;
+  div {
+    // width: 70%;
+    // margin: 150px auto;
+    text-align: center;
+
+    h2 {
+      text-align: center;
+      font-size: 28px;
+      // color: #91ADDC;
+      color: #fff;
+    }
+  }
+}
+</style>
