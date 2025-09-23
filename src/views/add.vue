@@ -528,13 +528,27 @@
           </div>
         </el-upload>
       </el-card>
+
+      <el-card
+        v-if="viewImpageList.length > 0"
+        shadow="always"
+        class="cardBox"
+        :body-style="{ padding: '20px' }"
+      >
+        <div slot="header">微信端上传图片预览</div>
+
+        <viewer :images="viewImpageList">
+          <img
+            v-for="(src, index) in viewImpageList"
+            :src="src"
+            :key="index"
+            style="width: 100px; height: 50px"
+          />
+        </viewer>
+      </el-card>
     </div>
 
-    <el-card
-      shadow="always"
-      class="cardbottom cardBox"
-      :body-style="{ padding: '20px' }"
-    >
+    <el-card shadow="always" class="cardBox" :body-style="{ padding: '20px' }">
       <el-button type="primary" size="default" @click="claimInsert"
         >提交</el-button
       >
@@ -544,6 +558,8 @@
 
 <script>
 var _ = require("lodash")
+import { BASE_API } from "@/api/api.js"
+
 import {
   claimInsert,
   authupload,
@@ -558,6 +574,8 @@ export default {
   inject: ["reload"],
   data() {
     return {
+      viewImpageList: [],
+      ImpageList: [],
       uname: "",
       uploadLoading: false,
       isShowDictId: true,
@@ -853,6 +871,13 @@ export default {
       this.searchform.userId = query.userId ? query.userId : ""
       // this.searchform.telephone = query.telephone ? query.telephone : ""
       this.proveImage = query.proveImage ? query.proveImage : ""
+      this.ImpageList = query.proveImage ? query.proveImage.split(",") : []
+
+      this.ImpageList.forEach((item) => {
+        const e = BASE_API + "/file/" + item
+        this.viewImpageList.push(e)
+      })
+      console.log(this.viewImpageList, "123")
       if (this.proveImage != "") {
         this.nums = true
       }
