@@ -6,12 +6,19 @@
           <el-form
             :model="searchform"
             ref="searchform123"
-            label-width="60px"
+            label-width="80px"
             :inline="false"
             size="normal"
           >
             <el-form-item label="关键字:">
               <el-input v-model="searchform.keyWords"></el-input>
+            </el-form-item>
+            <el-form-item label="办理渠道:">
+              <el-select v-model="searchform.type" clearable>
+                <el-option label="柜面端" value="1"> </el-option>
+
+                <el-option label="微信端" value="2"> </el-option>
+              </el-select>
             </el-form-item>
             <el-form-item>
               <el-button
@@ -1142,6 +1149,7 @@ export default {
         orderId: "",
         userId: "",
         telephone: "",
+        type: "",
       },
       invflag: true,
       toName: "",
@@ -1577,7 +1585,8 @@ export default {
         this.form1.pageBegin,
         this.form1.pageSize,
         "",
-        this.searchform.keyWords
+        this.searchform.keyWords,
+        this.searchform.type || ""
       ).then((res) => {
         this.listLoading = false
         if (res.data.code == 200) {

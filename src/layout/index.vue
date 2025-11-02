@@ -207,10 +207,10 @@
               index="lbtSettingIndex"
               @click="
                 $router.replace({ name: 'lbtSettingIndex' }).catch(() => {})
-                $store.dispatch('tab/addOpentab', '轮播图')
-                $store.commit('tab/SET_ACTIVEINDEX', '轮播图')
+                $store.dispatch('tab/addOpentab', '文件上传')
+                $store.commit('tab/SET_ACTIVEINDEX', '文件上传')
               "
-              >轮播图</el-menu-item
+              >文件上传</el-menu-item
             >
           </el-menu-item-group>
         </el-submenu>

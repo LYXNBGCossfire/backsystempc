@@ -140,7 +140,7 @@ const routes = [
         path: "index",
         name: "lbtSettingIndex",
         component: () => import("../views/lbtSetting.vue"),
-        meta: { title: "轮播图" },
+        meta: { title: "文件上传" },
       },
     ],
   },

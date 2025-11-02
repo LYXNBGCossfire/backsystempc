@@ -14,3 +14,22 @@ export function delAppImg(data) {
     data,
   })
 }
+
+export function uploadPdf(data, type) {
+  return request({
+    url: `/auth/upload?type=${type}`,
+    method: "post",
+    data,
+    headers: { "Content-Type": "multipart/form-data" },
+  })
+}
+
+export function pdfImgs(fileType) {
+  return request({
+    url: "/vx/pdfImgs",
+    method: "get",
+    params: {
+      fileType,
+    },
+  })
+}
