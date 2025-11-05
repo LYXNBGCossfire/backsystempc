@@ -30,16 +30,31 @@
         <el-upload
           class="upload-demo"
           action="#"
-          :on-change="handleChangeLpzc"
           :file-list="fileListLpzc"
           accept=".pdf"
           :on-remove="handleRemoveLpzc"
-          :on-success="handleUploadSuccessLpzc"
           :http-request="httpRequestLpzc"
+          :show-file-list="false"
         >
           <el-button size="small" type="primary">点击上传</el-button>
           <div slot="tip" class="el-upload__tip">只能上传pdf文件</div>
         </el-upload>
+        <el-table :data="tableLpzc" style="width: 100%" border>
+          <el-table-column prop="fileNameZH" label="文件名" width="400">
+          </el-table-column>
+          <el-table-column prop="createTime" label="上传时间" width="180">
+          </el-table-column>
+          <el-table-column label="操作">
+            <template slot-scope="scope">
+              <el-button
+                type="text"
+                @click="delPdf(scope.row, '1')"
+                style="padding: 0"
+                >删除</el-button
+              >
+            </template>
+          </el-table-column>
+        </el-table>
       </div>
     </el-card>
 
@@ -51,24 +66,39 @@
         <el-upload
           class="upload-demo"
           action="#"
-          :before-upload="beforeUploadGg"
-          :on-change="handleChange"
           :file-list="fileListGg"
           accept=".pdf"
           :on-remove="handleRemoveGg"
           :on-success="handleUploadSuccessGg"
           :http-request="httpRequestGg"
+          :show-file-list="false"
         >
           <el-button size="small" type="primary">点击上传</el-button>
           <div slot="tip" class="el-upload__tip">只能上传pdf文件</div>
         </el-upload>
+        <el-table :data="tablegg" style="width: 100%" border>
+          <el-table-column prop="fileNameZH" label="文件名" width="400">
+          </el-table-column>
+          <el-table-column prop="createTime" label="上传时间" width="180">
+          </el-table-column>
+          <el-table-column label="操作">
+            <template slot-scope="scope">
+              <el-button
+                type="text"
+                @click="delPdf(scope.row, '2')"
+                style="padding: 0"
+                >删除</el-button
+              >
+            </template>
+          </el-table-column>
+        </el-table>
       </div>
     </el-card>
   </div>
 </template>
 
 <script>
-import { appImgs, delAppImg, uploadPdf, pdfImgs } from "@/api/setting"
+import { appImgs, delAppImg, uploadPdf, pdfImgs, delPdf } from "@/api/setting"
 import { BASE_API } from "@/api/api.js"
 
 export default {
@@ -82,13 +112,45 @@ export default {
       fileList: [],
       fileListGg: [],
       fileListLpzc: [],
+      tableLpzc: [],
+      tablegg: [],
     }
   },
   created() {
     this.getLbt()
+    this.getpdfImgs("1")
+    this.getpdfImgs("2")
   },
 
   methods: {
+    delPdf(val, type) {
+      this.$confirm("此操作将永久删除该文件, 是否继续?", "提示", {
+        confirmButtonText: "确定",
+        cancelButtonText: "取消",
+        type: "warning",
+      })
+        .then(() => {
+          delPdf({ filePath: val.filePath }).then((res) => {
+            console.log(res, "shanchu ")
+            if (res.data && res.data.code === 200) {
+              this.$message.success("删除成功")
+              if (type === "1") {
+                this.getpdfImgs("1")
+              } else {
+                this.getpdfImgs("2")
+              }
+            } else {
+              this.$message.error("删除失败")
+            }
+          })
+        })
+        .catch(() => {
+          this.$message({
+            type: "info",
+            message: "已取消删除",
+          })
+        })
+    },
     handleUploadSuccess(response, file, fileList) {
       if (response && response.code === 200) {
         this.$message.success("上传成功")
@@ -198,7 +260,12 @@ export default {
     },
     getpdfImgs(type) {
       pdfImgs(type).then((res) => {
-        console.log(res, "123")
+        // console.log(res, "123")
+        if (type === "1") {
+          this.tableLpzc = res.data.data
+        } else {
+          this.tablegg = res.data.data
+        }
       })
     },
   },

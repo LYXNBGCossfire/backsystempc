@@ -17,7 +17,7 @@ export function delAppImg(data) {
 
 export function uploadPdf(data, type) {
   return request({
-    url: `/auth/upload?type=${type}`,
+    url: `/auth/uploadPdf?type=${type}`,
     method: "post",
     data,
     headers: { "Content-Type": "multipart/form-data" },
@@ -26,10 +26,18 @@ export function uploadPdf(data, type) {
 
 export function pdfImgs(fileType) {
   return request({
-    url: "/vx/pdfImgs",
+    url: "/auth/pdfImgs",
     method: "get",
     params: {
       fileType,
     },
+  })
+}
+
+export function delPdf(data) {
+  return request({
+    url: "/auth/delPdf",
+    method: "post",
+    data,
   })
 }
